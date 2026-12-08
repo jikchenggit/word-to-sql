@@ -34,10 +34,12 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Build WordToSQL.exe
-        run: python -m PyInstaller --noconfirm --onefile --windowed --name "WordToSQL" --clean main.py
+        shell: bash
+        run: python -m PyInstaller --noconfirm --onefile --windowed --name "WordToSQL-${GITHUB_REF_NAME}" --clean main.py
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/WordToSQL.exe
+          name: "WordToSQL ${{ github.ref_name }}"
+          files: dist/WordToSQL-*.exe
           generate_release_notes: true

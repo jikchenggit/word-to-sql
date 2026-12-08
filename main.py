@@ -7,6 +7,7 @@ import os
 import sys
 
 from extractor import TEACHING_MODES, ExtractOptions, batch_extract, scan_docx_files
+from version import __version__
 
 
 def run_cli(
@@ -64,6 +65,7 @@ def run_cli(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="从 Word (.docx) 教学文档中提取 SQL / 命令行脚本")
+    parser.add_argument("--version", action="version", version=f"WordToSQL v{__version__}")
     parser.add_argument("--cli", action="store_true", help="以命令行模式运行（不启动图形界面）")
     parser.add_argument("-d", "--dir", default=os.getcwd(), help="要扫描的目录（默认当前目录）")
     parser.add_argument("-o", "--output", default=None, help="输出目录（默认与原文档同目录）")

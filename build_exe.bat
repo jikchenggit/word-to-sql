@@ -22,8 +22,11 @@ if errorlevel 1 (
     )
 )
 
-echo [INFO] Building single-file WordToSQL.exe ...
-python -m PyInstaller --noconfirm --onefile --windowed --name "WordToSQL" --clean main.py
+for /f "delims=" %%v in ('python -c "import version; print(version.__version__)"') do set "APP_VER=%%v"
+if "%APP_VER%"=="" set "APP_VER=dev"
+
+echo [INFO] Building single-file WordToSQL-v%APP_VER%.exe ...
+python -m PyInstaller --noconfirm --onefile --windowed --name "WordToSQL-v%APP_VER%" --clean main.py
 if errorlevel 1 (
     echo [ERROR] Build failed.
     goto :end
@@ -31,7 +34,7 @@ if errorlevel 1 (
 
 echo.
 echo [SUCCESS] Output file:
-echo           %~dp0dist\WordToSQL.exe
+echo           %~dp0dist\WordToSQL-v%APP_VER%.exe
 echo.
 
 :end

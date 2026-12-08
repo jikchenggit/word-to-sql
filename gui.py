@@ -23,6 +23,7 @@ from extractor import (
     extract_scripts_from_docx,
     scan_docx_files,
 )
+from version import __version__
 from win_dnd import enable_file_drop
 
 # Stitch 设计系统配色令牌
@@ -167,7 +168,7 @@ class WordToSqlApp:
         auto_load_cwd: bool = True,
     ) -> None:
         self.root = root
-        self.root.title("Word → SQL 教学脚本提取器")
+        self.root.title(f"Word → SQL 教学脚本提取器 v{__version__}")
         self._dpi_scale = max(1.0, float(self.root.winfo_fpixels("1i")) / 96.0)
         self._settings_path = settings_path or _default_settings_path()
 
